@@ -1,7 +1,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=vnts2
-PKG_VERSION:=v2.0.6
+PKG_VERSION:=v2.0.9
 PKG_RELEASE:=1
 PKG_LICENSE_FILES:=LICENSE
 PKG_MAINTAINER:=lbl8603
@@ -10,8 +10,6 @@ PKG_HASH:=skip
 include $(INCLUDE_DIR)/package.mk
 ifeq ($(ARCH),aarch64)
 	vnts2_ARCH:=vnts2-aarch64-unknown-linux-musl-$(PKG_VERSION)
-else ifeq ($(ARCH),arm)
-	vnts2_ARCH:=vnts2-armv7-unknown-linux-musleabihf-$(PKG_VERSION)
 else ifeq ($(ARCH),x86_64)
 	vnts2_ARCH:=vnts2-x86_64-unknown-linux-musl-$(PKG_VERSION)
 else
