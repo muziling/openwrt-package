@@ -9,7 +9,7 @@ PKG_HASH:=skip
 include $(INCLUDE_DIR)/package.mk
 
 ifeq ($(ARCH),aarch64)
-	FILE_ARCH:=meow_$(PKG_VERSION)-1_$(ARCH)-aarch64_cortex-a53.ipk
+	FILE_ARCH:=meow_$(PKG_VERSION)-1_$(ARCH)_cortex-a53.ipk
 else ifeq ($(ARCH),x86_64)
 	FILE_ARCH:=meow_$(PKG_VERSION)-1_$(ARCH).ipk
 else
@@ -31,7 +31,7 @@ define Package/$(PKG_NAME)/description
 endef
 
 define Download/$(PKG_NAME)
-        URL:=https://github.com/meow-rs/meow-rs/releases/download/$(PKG_VERSION)/
+        URL:=https://github.com/meow-rs/meow-rs/releases/download/v$(PKG_VERSION)/
         URL_FILE:=$(FILE_ARCH)
         FILE:=$(FILE_ARCH)
         HASH:=$(PKG_HASH)

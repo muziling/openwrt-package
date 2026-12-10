@@ -33,7 +33,7 @@ define Package/$(PKG_NAME)/description
 endef
 
 define Download/$(PKG_NAME)
-        URL:=https://github.com/meow-rs/meow-rs/releases/download/$(PKG_VERSION)/
+        URL:=https://github.com/meow-rs/meow-rs/releases/download/v$(PKG_VERSION)/
         URL_FILE:=$(FILE_ARCH)
         FILE:=$(FILE_ARCH)
         HASH:=$(PKG_HASH)
