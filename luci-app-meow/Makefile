@@ -1,7 +1,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-app-meow
-PKG_VERSION:=0.31.0
+PKG_VERSION:=0.31.3
 PKG_RELEASE:=1
 PKG_MAINTAINER:=Max Lv <max.c.lv@gmail.com>
 PKG_HASH:=skip
