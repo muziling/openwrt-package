@@ -8,12 +8,12 @@ PKG_HASH:=skip
 
 include $(INCLUDE_DIR)/package.mk
 
-ifeq ($(ARCH),aarch64)
-	FILE_ARCH:=meow_$(PKG_VERSION)-1_$(ARCH)_cortex-a53.ipk
-else ifeq ($(ARCH),x86_64)
-	FILE_ARCH:=meow_$(PKG_VERSION)-1_$(ARCH).ipk
+PKGARCH ?= $(ARCH_PACKAGES)
+
+ifneq ($(filter aarch64 x86_64,$(ARCH)),)
+	FILE_ARCH:=meow_$(PKG_VERSION)-1_$(PKGARCH).ipk
 else
-  PKG_SOURCE:=dummy
+	PKG_SOURCE:=dummy
 endif
 
 define Package/$(PKG_NAME)

@@ -8,12 +8,10 @@ PKG_HASH:=skip
 
 include $(INCLUDE_DIR)/package.mk
 
-ifeq ($(ARCH),aarch64)
-	FILE_ARCH:=luci-app-meow_$(PKG_VERSION)-1_all.ipk
-else ifeq ($(ARCH),x86_64)
+ifneq ($(filter aarch64 x86_64,$(ARCH)),)
 	FILE_ARCH:=luci-app-meow_$(PKG_VERSION)-1_all.ipk
 else
-  PKG_SOURCE:=dummy
+	PKG_SOURCE:=dummy
 endif
 
 define Package/$(PKG_NAME)
