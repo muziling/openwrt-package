@@ -1,7 +1,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=vnts2
-PKG_VERSION:=v2.0.9
+PKG_VERSION:=2.0.9
 PKG_RELEASE:=1
 PKG_LICENSE_FILES:=LICENSE
 PKG_MAINTAINER:=lbl8603
@@ -9,15 +9,15 @@ PKG_HASH:=skip
 
 include $(INCLUDE_DIR)/package.mk
 ifeq ($(ARCH),aarch64)
-	vnts2_ARCH:=vnts2-aarch64-unknown-linux-musl-$(PKG_VERSION)
+	vnts2_ARCH:=vnts2-aarch64-unknown-linux-musl-v$(PKG_VERSION)
 else ifeq ($(ARCH),x86_64)
-	vnts2_ARCH:=vnts2-x86_64-unknown-linux-musl-$(PKG_VERSION)
+	vnts2_ARCH:=vnts2-x86_64-unknown-linux-musl-v$(PKG_VERSION)
 else
   PKG_SOURCE:=dummy
 endif
 
 define Download/vnts2
-        URL:=https://github.com/muziling/vnts/releases/download/$(PKG_VERSION)/
+        URL:=https://github.com/muziling/vnts/releases/download/v$(PKG_VERSION)/
         URL_FILE:=$(vnts2_ARCH)
         FILE:=$(vnts2_ARCH)
         HASH:=$(PKG_HASH)
